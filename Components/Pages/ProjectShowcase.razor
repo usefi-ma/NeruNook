@@ -1,0 +1,79 @@
+<article class="work-layout" id="@Project.Id" aria-label="@Project.Name"
+         aria-roledescription="@(HasGallery ? "carousel" : null)" tabindex="@(HasGallery ? "0" : null)">
+    <div class="work-copy reveal">
+        @if (Project.Slides is { Length: > 0 } slides)
+        {
+            <div class="project-copy" aria-live="polite" aria-atomic="true">
+                @for (var i = 0; i < slides.Length; i++)
+                {
+                    var slide = slides[i];
+                    <div class="project-slide" inert="@(i != 0)">
+                        <p class="work-slide-label">@slide.Label</p>
+                        <h3>@slide.Title</h3>
+                        <p class="project-description">@slide.Description</p>
+                        <a class="button button--dark" href="@Project.Url" target="_blank" rel="noopener noreferrer"
+                           aria-label="@slide.Cta — @Project.Name (opens in a new tab)">
+                            <span>@slide.Cta</span><span class="arrow" aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                }
+            </div>
+          <div class="project-nav" aria-label="Slide navigation">
+            <button type="button" data-project-prev aria-label="Show previous @Project.Name presentation" aria-controls="@Project.Id"><span aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M14 8H2M6 4 2 8l4 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+            <span class="project-counter" aria-live="polite"><b data-project-current>01</b><span aria-hidden="true"> / </span><span class="visually-hidden">of</span> <span>@slides.Length.ToString("D2")</span></span>
+            <button type="button" data-project-next aria-label="Show next @Project.Name presentation" aria-controls="@Project.Id"><span aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M2 8h12m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          </div>
+        }
+        else
+        {
+            <div class="project-copy">
+                <p class="work-slide-label">@Project.Category</p>
+                <h3>@Project.Name</h3>
+            </div>
+        }
+    </div>
+    <figure class="project-stage reveal" data-project-mode="overview"
+            data-project-experience="@(Project.Id == "clinic" ? "clinic-pages" : "full-page")">
+        <div class="project-frame">
+            <div class="project-frame-bar" aria-hidden="true">
+                <span class="project-frame-dots"><i></i><i></i><i></i></span>
+                <span data-frame-label>@(Project.Slides?[0].Frame ?? Project.Name)</span>
+            </div>
+            <div class="project-visual">
+                @if (Project.Slides is { Length: 3 } views && Project.Pages is { } pages)
+                {
+                    <div class="project-art project-art--overview" data-mode="overview" data-frame="@views[0].Frame" data-caption="@views[0].Caption">
+                        <img src="@Project.Desktop" alt="@views[0].Caption" loading="@(Project.Id == "clinic" ? "lazy" : "eager")" decoding="async">
+                    </div>
+                    <div class="project-art project-art--experience" aria-hidden="true" data-mode="experience" data-frame="@views[1].Frame" data-caption="@views[1].Caption">
+                        @for (var i = 0; i < pages.Length; i++)
+                        {
+                            <div class="full-page-panel full-page-panel--@PanelPositions[i]" data-background="@pages[i].Image" role="img" aria-label="@pages[i].Description"></div>
+                        }
+                    </div>
+                    <div class="project-art project-art--responsive" aria-hidden="true" data-mode="responsive" data-frame="@views[2].Frame" data-caption="@views[2].Caption">
+                        <img class="responsive-backdrop" src="@Project.Desktop" alt="" loading="lazy" decoding="async">
+                        <div class="phone-frame">
+                            <span class="phone-speaker" aria-hidden="true"></span>
+                            <img src="@Project.Mobile" alt="@Project.Name mobile homepage" loading="lazy" decoding="async">
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="preview-pending"><span class="eyebrow">Preview unavailable</span></div>
+                }
+            </div>
+        </div>
+        @if (HasGallery)
+        {
+            <figcaption>@Project.Slides![0].Caption</figcaption>
+        }
+    </figure>
+</article>
+
+@code {
+    [Parameter, EditorRequired] public PortfolioProject Project { get; set; } = default!;
+    private bool HasGallery => Project.Slides is { Length: > 0 };
+    private static readonly string[] PanelPositions = ["top", "middle", "bottom"];
+}

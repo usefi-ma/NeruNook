@@ -1,0 +1,112 @@
+<div class="dashboard-preview" aria-hidden="true">
+    <div class="dashboard-rail">
+        @foreach (var icon in Icons)
+        {
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round">
+                <path d="@icon" />
+            </svg>
+        }
+    </div>
+    @for (var i = 0; i < Views.Length; i++)
+    {
+        var view = Views[i];
+        <div class="dashboard-view" hidden="@(i != 2)">
+            <div class="dashboard-header">
+                <strong>@view.Title</strong>
+                <span>＋ @view.Action</span>
+            </div>
+            @if (i == 2)
+            {
+                <div class="week-controls">
+                    <span>‹</span><span>›</span><b>May 2027</b><span>Week ﹀</span>
+                </div>
+                <div class="week-grid">
+                    @foreach (var day in Days)
+                    {
+                        <b>@day</b>
+                    }
+                    @for (var hour = 9; hour <= 16; hour++)
+                    {
+                        <span style="grid-row: @(hour - 7)">@(hour > 12 ? hour - 12 : hour) @(hour < 12 ? "AM" : "PM")</span>
+                    }
+                    @foreach (var visit in Visits)
+                    {
+                        <div class="appointment @visit.Color" style="grid-column: @(visit.Day + 1); grid-row: @(visit.Hour - 7) / span 2">
+                            <b>@visit.Type</b>
+                            @visit.Time
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="dashboard-table">
+                    @foreach (var row in view.Rows)
+                    {
+                        <div><b>@row.Name</b><span>@row.Detail</span><span class="@row.Color">@row.Status</span><span>···</span></div>
+                    }
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    private record Entry(string Name, string Detail, string Status, string Color);
+    private record View(string Title, string Action, Entry[] Rows);
+    private record Visit(int Day, int Hour, string Type, string Time, string Color);
+
+    private static readonly View[] Views =
+    [
+        new("Website content", "New page", [
+            new("Page", "Last updated", "Status", ""),
+            new("Homepage", "Today, 9:30 AM", "Published", "sage"),
+            new("About us", "May 10, 2027", "Published", "sage"),
+            new("Services", "May 9, 2027", "Draft", "peach"),
+            new("Team", "May 7, 2027", "Published", "sage"),
+            new("Contact", "May 5, 2027", "Published", "sage")
+        ]),
+        new("Online bookings", "New booking", [
+            new("Service", "Next opening", "Status", ""),
+            new("Consultation", "Mon 10 · 9:00 AM", "Confirmed", "sage"),
+            new("Follow-up", "Tue 11 · 10:00 AM", "Pending", "peach"),
+            new("Therapy", "Wed 12 · 11:00 AM", "Confirmed", "sage"),
+            new("Assessment", "Thu 13 · 9:30 AM", "Confirmed", "sage"),
+            new("Consultation", "Fri 14 · 11:00 AM", "Pending", "peach")
+        ]),
+        new("Appointments", "New appointment", []),
+        new("Staff & availability", "Add member", [
+            new("Team member", "Working hours", "Today", ""),
+            new("Alex Morgan", "9:00 AM – 5:00 PM", "Available", "sage"),
+            new("Sam Lee", "8:00 AM – 4:00 PM", "In session", "sky"),
+            new("Jordan Ellis", "10:00 AM – 6:00 PM", "Available", "sage"),
+            new("Chris Baker", "8:00 AM – 4:00 PM", "Away", "peach"),
+            new("Robin Taylor", "9:00 AM – 5:00 PM", "Available", "sage")
+        ])
+    ];
+
+    private static readonly string[] Days = ["Mon 10", "Tue 11", "Wed 12", "Thu 13", "Fri 14"];
+    private static readonly Visit[] Visits =
+    [
+        new(1, 9, "Consultation", "9:00 – 10:00 AM", "sage"),
+        new(1, 14, "Therapy", "2:00 – 3:30 PM", "lilac"),
+        new(2, 10, "Follow-up", "10:00 – 11:00 AM", "sky"),
+        new(2, 13, "Assessment", "1:00 – 2:00 PM", "peach"),
+        new(2, 16, "Consultation", "4:00 – 5:00 PM", "sage"),
+        new(3, 11, "Therapy", "11:00 AM – 12:30 PM", "lilac"),
+        new(4, 9, "Assessment", "9:30 – 10:30 AM", "peach"),
+        new(4, 15, "Follow-up", "3:00 – 4:00 PM", "sky"),
+        new(5, 11, "Consultation", "11:00 AM – 12:00 PM", "sage"),
+        new(5, 14, "Therapy", "2:00 – 3:30 PM", "lilac")
+    ];
+
+    private static readonly string[] Icons =
+    [
+        "M12 20C1 20 1 14 1 5Q12 4 12 16V20C23 20 23 14 23 5Q14 4 12 12",
+        "M2 11 12 2 22 11M4 10V21H10V14H14V21H20V10",
+        "M3 5H21V21H3ZM3 10H21M8 3V7M16 3V7M7 14H8M12 14H13M16 14H17M7 17H8M12 17H13",
+        "M11 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M15 5a3.5 3.5 0 1 1 0 7M1 20q0-6 6-6h2q6 0 6 6M16 14q6 0 6 6",
+        "M3 7H21V21H3ZM8 7V4H16V7M3 12H21M12 11V14",
+        "M12 2 15 5 19 5 19 9 22 12 19 15 19 19 15 19 12 22 9 19 5 19 5 15 2 12 5 9 5 5 9 5ZM16 12a4 4 0 1 0-8 0 4 4 0 1 0 8 0"
+    ];
+}
