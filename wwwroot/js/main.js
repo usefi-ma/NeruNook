@@ -109,20 +109,61 @@ document.querySelectorAll('.work-layout[aria-roledescription="carousel"]').forEa
   applySlide(activeIndex);
 });
 
-const featureButtons = document.querySelectorAll('.capability button');
-featureButtons.forEach((button, index) => {
-  button.addEventListener('click', () => {
-    const expand = button.getAttribute('aria-expanded') !== 'true';
-    featureButtons.forEach((item) => {
-      const selected = expand && item === button;
-      item.setAttribute('aria-expanded', String(selected));
-      document.getElementById(item.getAttribute('aria-controls')).inert = !selected;
+const dashboard = document.querySelector('.capabilities-body');
+if (dashboard) {
+  const features = dashboard.querySelectorAll('.capability button');
+  const previews = dashboard.querySelectorAll('.dashboard-view');
+  const dialog = document.querySelector('.dashboard-dialog');
+  const scrollArea = dialog.querySelector('.dashboard-scroll');
+  const zoom = scrollArea.querySelector('button');
+
+  features.forEach((button) => {
+    button.addEventListener('click', () => {
+      const expand = button.getAttribute('aria-expanded') !== 'true';
+      features.forEach((item) => {
+        const selected = expand && item === button;
+        item.setAttribute('aria-expanded', String(selected));
+        document.getElementById(item.getAttribute('aria-controls')).inert = !selected;
+      });
+      if (expand) {
+        const selectedPreview = document.getElementById(button.dataset.preview);
+        previews.forEach((preview) => preview.hidden = preview !== selectedPreview);
+        // On stacked layouts the selected screen can be behind the fixed header.
+        if (window.matchMedia('(max-width: 900px)').matches) {
+          const top = selectedPreview.getBoundingClientRect().top;
+          const header = siteHeader?.getBoundingClientRect().bottom ?? 0;
+          const room = window.innerHeight - dashboard.offsetHeight;
+          if (top < header && room >= header) {
+            selectedPreview.scrollIntoView({ block: 'start' });
+          }
+        }
+      }
     });
-    if (expand) {
-      document.querySelectorAll('.dashboard-view').forEach((view, i) => view.hidden = i !== index);
-    }
   });
-});
+
+  previews.forEach((preview) => {
+    preview.addEventListener('click', () => {
+      dialog.querySelector('#dashboard-dialog-title').textContent = preview.querySelector('.dashboard-label').textContent;
+      zoom.replaceChildren(preview.querySelector('img').cloneNode());
+      zoom.setAttribute('aria-pressed', 'false');
+      dialog.showModal();
+      scrollArea.scrollTo(0, 0);
+    });
+  });
+
+  zoom.addEventListener('click', (event) => {
+    const enlarge = zoom.getAttribute('aria-pressed') !== 'true';
+    const bounds = zoom.getBoundingClientRect();
+    const x = event.detail ? (event.clientX - bounds.left) / bounds.width : .5;
+    const y = event.detail ? (event.clientY - bounds.top) / bounds.height : .5;
+    zoom.setAttribute('aria-pressed', String(enlarge));
+    scrollArea.scrollTo(x * zoom.offsetWidth - scrollArea.clientWidth / 2,
+                        y * zoom.offsetHeight - scrollArea.clientHeight / 2);
+  });
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+}
 
 const revealItems = document.querySelectorAll('.reveal');
 

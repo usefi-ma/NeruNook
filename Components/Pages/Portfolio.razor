@@ -3,7 +3,7 @@
 
 <PageTitle>Portfolio | NeruNook Digital Studio</PageTitle>
 <HeadContent>
-    <meta name="description" content="Explore NeruNook Digital Studio’s web design and development portfolio, from responsive websites to custom content and booking dashboards." />
+    <meta name="description" content="Explore NeruNook Digital Studio’s web design and development portfolio, from responsive websites to custom dashboards for content, analytics and bookings." />
     <link rel="stylesheet" href="@Assets["css/portfolio.css"]" />
 </HeadContent>
 
@@ -32,40 +32,16 @@
         </div>
     </section>
 
-    <section class="container capabilities" aria-labelledby="beyond-title">
+    <section id="dashboard" class="container capabilities" aria-labelledby="beyond-title">
         <div class="section-rule reveal">
             <p class="eyebrow">Beyond Website Design</p>
             <span>03</span>
         </div>
         <div class="portfolio-heading reveal">
             <h2 id="beyond-title">More than a website.</h2>
-            <p>Manage your content, bookings and team in one place with a custom dashboard.</p>
+            <p>Update your website, track page views and manage bookings from one custom dashboard.</p>
         </div>
-        <div class="work-layout capabilities-body">
-            <div class="capabilities-preview reveal">
-                <DashboardPreview />
-            </div>
-            <div class="work-copy reveal">
-                <div class="capabilities-list">
-                    @for (var i = 0; i < Features.Length; i++)
-                    {
-                        var feature = Features[i];
-                        <div class="capability">
-                            <h3>
-                                <button type="button" aria-controls="feature-@i" aria-expanded="@(i == 2 ? "true" : "false")">
-                                    <span aria-hidden="true">@((i + 1).ToString("D2"))</span>
-                                    @feature.Title
-                                    <i aria-hidden="true"></i>
-                                </button>
-                            </h3>
-                            <div id="feature-@i" class="capability-detail" inert="@(i != 2)">
-                                <div><p>@feature.Description</p></div>
-                            </div>
-                        </div>
-                    }
-                </div>
-            </div>
-        </div>
+        <DashboardPreview />
     </section>
 
     <section class="collaborate" aria-labelledby="together-title">
@@ -100,14 +76,6 @@
 </main>
 
 @code {
-    private static readonly (string Title, string Description)[] Features =
-    [
-        ("Content Management System", "Update your website content, images and pages from one easy-to-use dashboard."),
-        ("Online Booking System", "Let customers browse services and book appointments online at their convenience."),
-        ("Appointment Management", "View your week at a glance and reschedule appointments with drag and drop."),
-        ("Staff & Availability", "Manage team members, working hours and availability from one place.")
-    ];
-
     // Each closed curve follows a slightly different path through the two loops.
     private static string Ribbon(int i) => FormattableString.Invariant(
         $"M {14 + 3*i} {125 - 3*i} C {65 + i} {38 - 4*i} {202 + 6*i} {73 - 7*i} {257 - i} {177 - 3*i} S {500 - 4*i} {235 - i} {433 - 3*i} {122 - i} C {357 - 5*i} {12 + 3*i} {232 - 5*i} {225 - 3*i} {115 - 3*i} {208 - i} Q {-30 + 3*i} {202 - 3*i} {14 + 3*i} {125 - 3*i} Z");
