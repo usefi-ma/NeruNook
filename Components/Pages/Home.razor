@@ -1,33 +1,10 @@
 @page "/"
+@layout StudioLayout
 
 <PageTitle>NeruNook — Digital Studio</PageTitle>
-
-    <a class="skip-link" href="#main-content">Skip to content</a>
-
-    <header class="site-header" data-header>
-      <div class="container header-inner">
-        <a class="brand brand--light" href="#top" aria-label="NeruNook home">
-          <img src="/assets/logo-white.png" alt="NeruNook Digital Studio">
-        </a>
-
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-          <span>Menu</span>
-          <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
-        </button>
-
-        <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-          <a href="#top" aria-current="page">Home</a>
-          <a href="#about">About</a>
-          <a href="#services">Services</a>
-          <a href="#work">Work</a>
-          <a href="#contact">Contact</a>
-        </nav>
-
-        <a class="button button--light header-cta" href="#contact">
-          <span>Start a Project</span><span class="arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
-    </header>
+<HeadContent>
+    <meta name="description" content="NeruNook is a Calgary digital studio creating thoughtful websites, e-commerce experiences and digital solutions." />
+</HeadContent>
 
     <main id="main-content">
       <section class="hero" id="top" aria-labelledby="hero-title">
@@ -42,7 +19,7 @@
             <p class="hero-copy">We design and build digital experiences that help ambitious businesses grow.</p>
             <div class="hero-actions">
               <a class="button button--cream" href="#contact"><span>Start a Project</span><span class="arrow" aria-hidden="true">→</span></a>
-              <a class="text-link text-link--light" href="#work"><span>View Our Work</span><span class="arrow" aria-hidden="true">→</span></a>
+              <a class="text-link text-link--light" href="/portfolio" data-enhance-nav="false"><span>View Our Work</span><span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </div>
           <div class="hero-disciplines" aria-label="Strategy, design, development and growth">
@@ -107,61 +84,11 @@
         </div>
       </section>
 
-      <section class="work section" id="work" aria-labelledby="work-title">
-        <div class="container">
-          <div class="section-rule reveal">
-            <p class="eyebrow">Featured Work</p>
-            <span>03</span>
-          </div>
-          <div class="work-layout" id="project-slider" role="region" aria-roledescription="carousel" aria-label="Featured work: Dr. Emily Parker fictional demo concept, project 1 of 2, presentation 1 of 3" tabindex="0">
-            <div class="work-copy reveal">
-              <div class="project-copy" aria-live="polite" aria-atomic="true">
-                <p class="work-slide-label" id="project-label">Physiotherapy Website — Fictional Demo Concept</p>
-                <h2 id="work-title">Dr. Emily Parker</h2>
-                <p id="project-description">A modern, calming physiotherapy website concept featuring custom curved layouts, responsive design, service discovery, and an educational video experience.</p>
-                <a class="button button--dark" id="project-cta" href="https://clinic.online-pro.org/" target="_blank" rel="noopener noreferrer"><span>View Demo</span><span class="arrow" aria-hidden="true">→</span></a>
-              </div>
-              <div class="project-nav" aria-label="Slide navigation">
-                <button type="button" data-project-prev aria-label="Show previous featured work presentation" aria-controls="project-slider"><span aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M14 8H2M6 4 2 8l4 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-                <span class="project-counter" aria-live="polite"><b id="project-current">01</b><span aria-hidden="true"> / </span><span class="visually-hidden">of</span> <span id="project-total">06</span></span>
-                <button type="button" data-project-next aria-label="Show next featured work presentation" aria-controls="project-slider"><span aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M2 8h12m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-              </div>
-            </div>
-            <figure class="project-stage reveal" data-project-mode="overview" data-project-experience="clinic-pages" aria-labelledby="project-visual-caption">
-              <div class="project-frame">
-                <div class="project-frame-bar" aria-hidden="true">
-                  <span class="project-frame-dots"><i></i><i></i><i></i></span>
-                  <span id="project-frame-label">Dr. Emily Parker / Overview</span>
-                </div>
-                <div class="project-visual">
-                  <div class="project-art project-art--overview" data-project-art="overview">
-                    <img data-project-overview-image src="/assets/clinic/clinic-home-desktop.png" alt="Dr. Emily Parker fictional physiotherapy demo homepage on desktop" style="object-position: left top;">
-                  </div>
-                  <div class="project-art project-art--experience" data-project-art="experience" aria-hidden="true">
-                    <div class="full-page-panel full-page-panel--top" data-project-experience-panel role="img" aria-label="Full About page from the Dr. Emily Parker fictional physiotherapy demo" style="background-image: url('/assets/clinic/about-page.png'); background-position: center top;"></div>
-                    <div class="full-page-panel full-page-panel--middle" data-project-experience-panel role="img" aria-label="Full Services page from the Dr. Emily Parker fictional physiotherapy demo" style="background-image: url('/assets/clinic/Services-page.png'); background-position: center top;"></div>
-                    <div class="full-page-panel full-page-panel--bottom" data-project-experience-panel role="img" aria-label="Full Educational Videos page from the Dr. Emily Parker fictional physiotherapy demo" style="background-image: url('/assets/clinic/Videos-page.png'); background-position: center top;"></div>
-                  </div>
-                  <div class="project-art project-art--responsive" data-project-art="responsive" aria-hidden="true">
-                    <img class="responsive-backdrop" data-project-responsive-desktop src="/assets/clinic/clinic-home-desktop.png" alt="Dr. Emily Parker fictional demo desktop homepage">
-                    <div class="phone-frame">
-                      <span class="phone-speaker" aria-hidden="true"></span>
-                      <img data-project-responsive-mobile src="/assets/clinic/clinic-home-mobile.png" alt="Dr. Emily Parker fictional demo mobile homepage">
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <figcaption id="project-visual-caption">Fictional physiotherapy website demo — desktop homepage overview</figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
       <section class="process section" id="process" aria-labelledby="process-title">
         <div class="container">
           <div class="section-rule reveal">
             <p class="eyebrow">Our Process</p>
-            <span>04</span>
+            <span>03</span>
           </div>
           <div class="process-layout">
             <h2 class="reveal" id="process-title">From idea<br>to impact.</h2>
@@ -195,7 +122,7 @@
         <div class="container">
           <div class="section-rule reveal">
             <p class="eyebrow">Contact</p>
-            <span>05</span>
+            <span>04</span>
           </div>
           <div class="contact-grid">
             <div class="contact-intro reveal">
@@ -296,32 +223,6 @@
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="container">
-        <div class="footer-top">
-          <a class="brand brand--footer" href="#top" aria-label="NeruNook home">
-            <img src="/assets/logo-white.png" alt="NeruNook Digital Studio">
-          </a>
-          <p>Digital experiences for<br>businesses ready to grow.</p>
-          <nav class="footer-nav" aria-label="Footer navigation">
-            <a href="#top">Home</a>
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#work">Work</a>
-            <a href="#contact">Contact</a>
-          </nav>
-          <div class="footer-socials" aria-label="Social links">
-            <a href="https://www.instagram.com/nerunook?stkn=aDlsN2NhbWpzNmRx&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
-            <a href="https://t.me/NeruNook" target="_blank" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <span>© 2026 NeruNook.</span>
-          <span>All rights reserved.</span>
-          <a href="#top">Back to top ↑</a>
-        </div>
-      </div>
-    </footer>
 @code {
     [SupplyParameterFromQuery(Name = "contactStatus")]
     public string? ContactStatus { get; set; }

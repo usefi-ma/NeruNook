@@ -1,0 +1,65 @@
+@layout MainLayout
+@inherits LayoutComponentBase
+@inject NavigationManager Navigation
+
+<a data-enhance-nav="false" class="skip-link" href="@(OnPortfolio ? "/portfolio#main-content" : "/#main-content")">Skip to content</a>
+
+<header data-enhance-nav="false" class="site-header @(OnPortfolio ? "site-header--solid" : null)" data-header>
+  <div class="container header-inner">
+    <a class="brand brand--light" href="/#top" aria-label="NeruNook home">
+      <img src="/assets/logo-white.png" alt="NeruNook Digital Studio">
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span>Menu</span>
+      <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+      <a href="/#top" aria-current="@(!OnPortfolio ? "page" : null)">Home</a>
+      <a href="/#about">About</a>
+      <a href="/#services">Services</a>
+      <a href="/portfolio" aria-current="@(OnPortfolio ? "page" : null)">Portfolio</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+
+    <a class="button button--light header-cta" href="/#contact">
+      <span>Start a Project</span><span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</header>
+
+@Body
+
+<footer data-enhance-nav="false" class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <a class="brand brand--footer" href="/#top" aria-label="NeruNook home">
+        <img src="/assets/logo-white.png" alt="NeruNook Digital Studio">
+      </a>
+      <p>Digital experiences for<br>businesses ready to grow.</p>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="/#top">Home</a>
+        <a href="/#about">About</a>
+        <a href="/#services">Services</a>
+        <a href="/portfolio" aria-current="@(OnPortfolio ? "page" : null)">Portfolio</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <div class="footer-socials" aria-label="Social links">
+        <a href="https://www.instagram.com/nerunook?stkn=aDlsN2NhbWpzNmRx&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+        <a href="https://t.me/NeruNook" target="_blank" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/nerunook-studio-88791a44a/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://www.facebook.com/people/nerunook/61597591504680/" target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NeruNook.</span>
+      <span>All rights reserved.</span>
+      <a href="@(OnPortfolio ? "/portfolio#top" : "/#top")">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+@code {
+    private bool OnPortfolio => new Uri(Navigation.Uri).AbsolutePath.TrimEnd('/').Equals("/portfolio", StringComparison.OrdinalIgnoreCase);
+}
